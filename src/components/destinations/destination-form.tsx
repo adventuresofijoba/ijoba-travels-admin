@@ -28,7 +28,8 @@ import Link from "next/link";
 
 const destinationSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
-  slug: z.string().min(2, "Slug must be at least 2 characters"),
+  slug: z.string().min(2, "Slug must be at least 2 characters")
+    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Use lowercase letters, numbers and hyphens only (e.g. oceanfront-odyssey)"),
   description: z
     .string()
     .max(750, "Description must be less than 750 characters")

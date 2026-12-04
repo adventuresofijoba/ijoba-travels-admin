@@ -24,7 +24,8 @@ import { Checkbox } from "../ui/checkbox";
 
 const storySchema = z.object({
   title: z.string().min(5, "Title must be at least 5 characters"),
-  slug: z.string().min(5, "Slug must be at least 5 characters"),
+  slug: z.string().min(5, "Slug must be at least 5 characters")
+    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Use lowercase letters, numbers and hyphens only (e.g. oceanfront-odyssey)"),
   author_name: z.string().min(2, "Author name is required"),
   cover_image: z
     .string()
