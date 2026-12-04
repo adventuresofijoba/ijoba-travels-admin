@@ -234,7 +234,7 @@ export function PackageForm({
           if (
             /order_index/i.test(upd.error.message || "") ||
             /package_date/i.test(upd.error.message || "") ||
-            /destination/i.test(upd.error.message || "")
+            /['"]destination['"]/i.test(upd.error.message || "")
           ) {
             const retryPayload = { ...basePayload };
             if (/order_index/i.test(upd.error.message || "")) {
@@ -243,7 +243,7 @@ export function PackageForm({
             if (/package_date/i.test(upd.error.message || "")) {
               delete retryPayload.package_date;
             }
-            if (/destination/i.test(upd.error.message || "")) {
+            if (/['"]destination['"]/i.test(upd.error.message || "")) {
               delete retryPayload.destination;
             }
             upd = await supabase
@@ -269,7 +269,7 @@ export function PackageForm({
           if (
             /order_index/i.test(ins.error.message || "") ||
             /package_date/i.test(ins.error.message || "") ||
-            /destination/i.test(ins.error.message || "")
+            /['"]destination['"]/i.test(ins.error.message || "")
           ) {
             const retryPayload = { ...basePayload };
             if (/order_index/i.test(ins.error.message || "")) {
@@ -278,7 +278,7 @@ export function PackageForm({
             if (/package_date/i.test(ins.error.message || "")) {
               delete retryPayload.package_date;
             }
-            if (/destination/i.test(ins.error.message || "")) {
+            if (/['"]destination['"]/i.test(ins.error.message || "")) {
               delete retryPayload.destination;
             }
             ins = await supabase
