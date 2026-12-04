@@ -32,7 +32,8 @@ import { Trash2, Plus } from "lucide-react";
 
 const packageSchema = z.object({
   title: z.string().min(2, "Title must be at least 2 characters"),
-  slug: z.string().min(2, "Slug must be at least 2 characters"),
+  slug: z.string().min(2, "Slug must be at least 2 characters")
+    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Use lowercase letters, numbers and hyphens only (e.g. oceanfront-odyssey)"),
   destination: z.string().min(1, "Destination is required"),
   order_index: z
     .union([z.number(), z.string(), z.undefined(), z.null()])
