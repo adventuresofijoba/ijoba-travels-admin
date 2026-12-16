@@ -21,6 +21,7 @@ import Link from "next/link";
 import { ImageWithFallback } from "@/components/ui/image-with-fallback";
 import { cn } from "@/lib/utils";
 import { Testimonial } from "@/types";
+import { compressImage } from "@/lib/compress-image";
 
 const currentYear = new Date().getFullYear();
 
@@ -95,7 +96,8 @@ export function TestimonialForm({
     }
   };
 
-  const uploadImage = async (file: File): Promise<string> => {
+  const uploadImage = async (original: File): Promise<string> => {
+    const file = await compressImage(original);
     const fileExt = file.name.split(".").pop();
     const fileName = `${Math.random()
       .toString(36)

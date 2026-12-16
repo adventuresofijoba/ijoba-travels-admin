@@ -21,6 +21,7 @@ import { toast } from "sonner";
 import Link from "next/link";
 import { ImageWithFallback } from "@/components/ui/image-with-fallback";
 import { Checkbox } from "../ui/checkbox";
+import { compressImage } from "@/lib/compress-image";
 
 const storySchema = z.object({
   title: z.string().min(5, "Title must be at least 5 characters"),
@@ -77,7 +78,8 @@ export function StoryForm({ onSuccess, defaultValues, id }: StoryFormProps) {
     }
   };
 
-  const uploadImage = async (file: File): Promise<string> => {
+  const uploadImage = async (original: File): Promise<string> => {
+    const file = await compressImage(original);
     const fileExt = file.name.split(".").pop();
     const fileName = `${Math.random()
       .toString(36)

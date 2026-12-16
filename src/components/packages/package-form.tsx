@@ -29,6 +29,7 @@ import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
 import { ImageWithFallback } from "@/components/ui/image-with-fallback";
 import { Trash2, Plus } from "lucide-react";
+import { compressImage } from "@/lib/compress-image";
 
 const packageSchema = z.object({
   title: z.string().min(2, "Title must be at least 2 characters"),
@@ -160,7 +161,8 @@ export function PackageForm({
     }
   };
 
-  const uploadImage = async (file: File): Promise<string> => {
+  const uploadImage = async (original: File): Promise<string> => {
+    const file = await compressImage(original);
     const fileExt = file.name.split(".").pop();
     const fileName = `${Math.random()
       .toString(36)
