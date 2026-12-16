@@ -25,6 +25,7 @@ import { ImageWithFallback } from "@/components/ui/image-with-fallback";
 import { Destination } from "@/types";
 import { Checkbox } from "../ui/checkbox";
 import Link from "next/link";
+import { compressImage } from "@/lib/compress-image";
 
 const destinationSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -231,7 +232,8 @@ export function DestinationForm({
     }
   };
 
-  const uploadImage = async (file: File): Promise<string> => {
+  const uploadImage = async (original: File): Promise<string> => {
+    const file = await compressImage(original);
     const fileExt = file.name.split(".").pop();
     const fileName = `${Math.random()
       .toString(36)
